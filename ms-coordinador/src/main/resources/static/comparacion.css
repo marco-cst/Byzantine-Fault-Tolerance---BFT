@@ -1,0 +1,575 @@
+/* Fase 4 · comparación de escenarios BFT */
+
+.tarjeta-decision.veredicto-ok {
+    background: linear-gradient(135deg, #15803d, #0f766e 58%, #164e63);
+}
+
+.tarjeta-decision.veredicto-parcial {
+    background: linear-gradient(135deg, #92400e, #b45309 55%, #78350f);
+}
+
+.tarjeta-decision.veredicto-error {
+    background: linear-gradient(135deg, #991b1b, #b91c1c 55%, #7f1d1d);
+}
+
+.leyenda {
+    font-size: 12px;
+    color: var(--texto-suave);
+}
+
+.bft-lista {
+    display: grid;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.bft-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.bft-item-titulo {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+}
+
+.bft-item-titulo strong {
+    font-size: 13px;
+    color: #0f172a;
+    white-space: nowrap;
+}
+
+.bft-item-titulo span {
+    font-size: 11px;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.bft-formula {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.bft-formula.ok {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.bft-formula.no {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.matriz-wrapper {
+    overflow-x: auto;
+    background: var(--panel);
+    border: 1px solid var(--panel-borde);
+    border-radius: 18px;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+}
+
+table.comparacion {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+table.comparacion th,
+table.comparacion td {
+    padding: 14px 16px;
+    text-align: center;
+    border-bottom: 1px solid #eef2f7;
+    white-space: nowrap;
+}
+
+table.comparacion thead th {
+    background: #f8fafc;
+    color: #475569;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+table.comparacion tbody th {
+    text-align: left;
+    font-size: 13px;
+    color: #0f172a;
+}
+
+table.comparacion tbody tr:last-child td,
+table.comparacion tbody tr:last-child th {
+    border-bottom: 0;
+}
+
+table.comparacion tbody tr.fila-sin-consenso {
+    background: #fff7f7;
+}
+
+.f-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 42px;
+    height: 38px;
+    margin-right: 10px;
+    border-radius: 12px;
+    background: #ccfbf1;
+    color: #0f766e;
+    font-size: 14px;
+    font-weight: 800;
+    vertical-align: middle;
+}
+
+.fila-sin-consenso .f-badge {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.celda-bizantinos {
+    text-align: left;
+    font-size: 12px;
+    color: #334155;
+}
+
+.celda-variante {
+    display: grid;
+    gap: 3px;
+    justify-items: center;
+}
+
+.celda-variante .decision {
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.celda-variante .votos {
+    font-size: 10px;
+    color: #64748b;
+    font-weight: 700;
+}
+
+.celda-variante .marca {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+}
+
+.celda-variante .marca.ok {
+    color: #15803d;
+}
+
+.celda-variante .marca.no {
+    color: #b91c1c;
+}
+
+.pill {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+.pill.aprobada {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.pill.rechazada {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.pill.empatada {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.pill.consenso {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.pill.sin-consenso {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.pill.neutra {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.escenarios {
+    display: grid;
+    gap: 18px;
+}
+
+.escenario {
+    background: var(--panel);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--panel-borde);
+    border-radius: 20px;
+    padding: 22px 24px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+}
+
+.escenario.ok {
+    border-color: rgba(21, 128, 61, 0.30);
+}
+
+.escenario.no {
+    border-color: rgba(185, 28, 28, 0.30);
+    background: #fffafa;
+}
+
+.escenario-cabecera {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.escenario-titulo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.escenario-titulo .f-badge {
+    width: 52px;
+    height: 52px;
+    margin: 0;
+    font-size: 17px;
+    border-radius: 16px;
+}
+
+.escenario-titulo h3 {
+    margin: 0;
+    font-size: 19px;
+    letter-spacing: -0.02em;
+}
+
+.escenario-titulo p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.escenario-explicacion {
+    margin: 16px 0 0;
+    max-width: 980px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #334155;
+    font-weight: 600;
+}
+
+.escenario-metricas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.metrica {
+    padding: 7px 11px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.metrica.ok {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.metrica.no {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.variantes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.variante-bloque {
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #f8fafc;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.variante-bloque.ok {
+    border-color: rgba(21, 128, 61, 0.30);
+    background: #f7fdf9;
+}
+
+.variante-bloque.no {
+    border-color: rgba(185, 28, 28, 0.28);
+    background: #fff8f8;
+}
+
+.variante-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.variante-cabecera .variante-nombre {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #475569;
+}
+
+.variante-votos {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+}
+
+.variante-votos small {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    letter-spacing: 0;
+}
+
+.variante-consenso {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.variante-consenso.ok {
+    color: #15803d;
+}
+
+.variante-consenso.no {
+    color: #b91c1c;
+}
+
+.variante-honestos {
+    border-top: 1px solid #e8eef6;
+    padding-top: 10px;
+}
+
+.variante-label {
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.10em;
+    color: #94a3b8;
+    margin-bottom: 7px;
+}
+
+.honesto-resultado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+}
+
+.honesto-resultado .resultado {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.honesto-resultado .resultado.aprobada {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.honesto-resultado .resultado.rechazada {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.honesto-resultado .resultado.empatada {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.variante-pie {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #e8eef6;
+    font-size: 10px;
+    font-weight: 800;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.variante-pie .alerta {
+    color: #b91c1c;
+}
+
+details.variante-detalle {
+    font-size: 11px;
+    color: #475569;
+}
+
+details.variante-detalle summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: #0f766e;
+    list-style: none;
+}
+
+details.variante-detalle summary::-webkit-details-marker {
+    display: none;
+}
+
+details.variante-detalle summary::before {
+    content: "▸ ";
+}
+
+details.variante-detalle[open] summary::before {
+    content: "▾ ";
+}
+
+details.variante-detalle p {
+    margin: 8px 0 0;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: #fff1f2;
+    color: #7f1d1d;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+details.variante-detalle p.divergencia {
+    background: #fffbeb;
+    color: #78350f;
+}
+
+.conclusiones {
+    display: grid;
+    gap: 10px;
+}
+
+.conclusion {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 18px;
+    border-radius: 14px;
+    background: var(--panel);
+    border: 1px solid var(--panel-borde);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+    font-size: 13px;
+    line-height: 1.55;
+    color: #334155;
+    font-weight: 600;
+}
+
+.conclusion .numero {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: #ccfbf1;
+    color: #0f766e;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.recomendacion {
+    margin-top: 16px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.55;
+}
+
+.recomendacion .etiqueta {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #0f766e;
+}
+
+#evidencia {
+    max-height: none;
+}
+
+.vacio {
+    padding: 22px;
+    border-radius: 16px;
+    border: 1px dashed #cbd5e1;
+    background: rgba(255, 255, 255, 0.6);
+    color: #64748b;
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .variantes-grid {
+        grid-template-columns: 1fr;
+    }
+    .bft-item {
+        grid-template-columns: 1fr auto;
+    }
+    .bft-item .pill {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+}
+
+@media (max-width: 620px) {
+    .escenario {
+        padding: 18px;
+    }
+    .escenario-titulo h3 {
+        font-size: 16px;
+    }
+    table.comparacion th,
+    table.comparacion td {
+        padding: 10px 12px;
+    }
+}

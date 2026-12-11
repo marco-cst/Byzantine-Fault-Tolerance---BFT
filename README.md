@@ -6,7 +6,7 @@ WebSockets, PostgreSQL and Docker.
 ## Entorno de integración disponible
 
 El entorno compartido levanta `ms-menu`, `ms-pedidos`, `ms-display-cocina`,
-sus bases de datos y RabbitMQ. La responsabilidad de este equipo sigue siendo
+`ms-coordinador` (APE11), sus bases de datos y RabbitMQ. La responsabilidad de este equipo sigue siendo
 `ms-display-cocina` y su frontend; Menu y Pedidos son dependencias mantenidas
 por sus respectivos responsables.
 
@@ -22,6 +22,7 @@ docker compose -f compose.integration.yaml up --build -d
 - API Menu (diagnóstico): <http://localhost:8081>
 - API Cocina (diagnóstico): <http://localhost:8084/ordenes>
 - API Pedidos (diagnóstico): <http://localhost:8085/pedidos>
+- Coordinador Bully (APE11): <http://localhost:8086>
 - RabbitMQ Management: <http://localhost:15673>
 
 Las llamadas REST y WebSocket de los frontends pasan por el API Gateway. Los
@@ -100,6 +101,59 @@ Para la siguiente etapa, consultar la
 El Compose anterior es para **una sola máquina**: no configura automáticamente
 las conexiones de red entre tres equipos.
 Las claves de `.env.example` son únicamente para desarrollo local/exposición.
+
+## Coordinador Bully (Práctica 11 - Fase 1)
+
+`ms-coordinador` es el módulo de la práctica APE11 que monitorea los cuatro
+nodos principales del KDS (`ms-menu`, `ms-pedidos`, `ms-display-cocina` y
+`api-gateway`) y elige un coordinador con el algoritmo Bully. Los IDs definen la
+prioridad: el nodo activo con ID más alto es el coordinador (por defecto,
+`api-gateway`).
+
+La disponibilidad se comprueba por TCP real contra cada servicio. Los mensajes
+`ELECTION`, `OK` y `COORDINATOR` se simulan en memoria, reutilizando la lógica
+de la Práctica 10. El panel se sirve en <http://localhost:8086> y la API en:
+
+| Endpoint | Descripción |
+| --- | --- |
+| `GET /coordinador/estado` | Coordinador actual, nodos y bitácora |
+| `GET /coordinador/nodos` | Estado de los cuatro nodos |
+| `GET /coordinador/bitacora` | Bitácora de consenso |
+| `POST /coordinador/eleccion` | Fuerza una elección (opcional `detectorId`) |
+
+Para la Fase 2, el módulo incorpora el panel de consenso simple en
+<http://localhost:8086/consenso> y los endpoints:
+
+| Endpoint | Descripción |
+| --- | --- |
+| `GET /consenso/estado` | Decisión, votos y resultado de la ronda |
+| `POST /consenso/ronda` | Abre una nueva votación |
+| `POST /consenso/voto` | Registra un voto `SI`/`NO` de un nodo |
+| `POST /consenso/cerrar` | Cierra la votación con los votos recibidos |
+
+Para la Fase 3, el panel de nodos bizantinos está en
+<http://localhost:8086/bizantino> y expone:
+
+| Endpoint | Descripción |
+| --- | --- |
+| `GET /bizantino/estado` | Matriz de votos, observaciones, inconsistencias e historial |
+| `POST /bizantino/ronda` | Ejecuta una ronda; acepta `{"bizantinos": 0\|1\|2}` o `{"nodosBizantinos": [2,3]}` |
+
+Para la Fase 4, el panel comparativo está en
+<http://localhost:8086/comparacion> y expone:
+
+| Endpoint | Descripción |
+| --- | --- |
+| `GET /bizantino/comparacion` | Compara f=0, f=1 y f=2 con las variantes A y B sin alterar las rondas de la Fase 3 |
+
+El informe de la Fase 1, con capturas y evidencias, está en
+[`docs/ape11-fase1/INFORME_FASE1.md`](docs/ape11-fase1/INFORME_FASE1.md). El de
+la Fase 2 está en
+[`docs/ape11-fase2/INFORME_FASE2.md`](docs/ape11-fase2/INFORME_FASE2.md). El de
+la Fase 3 está en
+[`docs/ape11-fase3/INFORME_FASE3.md`](docs/ape11-fase3/INFORME_FASE3.md). El de
+la Fase 4 está en
+[`docs/ape11-fase4/INFORME_FASE4.md`](docs/ape11-fase4/INFORME_FASE4.md).
 
 ## Herramienta de métricas de propagación (herramienta de pruebas, no microservicio)
 

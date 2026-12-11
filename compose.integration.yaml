@@ -138,6 +138,31 @@ services:
       rabbitmq:
         condition: service_healthy
 
+  # Coordinador Bully de la Practica 11 (APE11). Observa los cuatro nodos
+  # anteriores y elige por ID al nodo activo de mayor jerarquia.
+  ms-coordinador:
+    build:
+      context: ./ms-coordinador
+    environment:
+      SERVER_PORT: 8086
+      KDS_COORDINADOR_INTERVALO_MS: ${KDS_COORDINADOR_INTERVALO_MS:-3000}
+      KDS_COORDINADOR_TIMEOUT_MS: ${KDS_COORDINADOR_TIMEOUT_MS:-1000}
+      KDS_NODO_MENU_HOST: ms-menu
+      KDS_NODO_MENU_PUERTO: 8080
+      KDS_NODO_PEDIDOS_HOST: ms-pedidos
+      KDS_NODO_PEDIDOS_PUERTO: 8082
+      KDS_NODO_COCINA_HOST: ms-display-cocina
+      KDS_NODO_COCINA_PUERTO: 8083
+      KDS_NODO_GATEWAY_HOST: api-gateway
+      KDS_NODO_GATEWAY_PUERTO: 8080
+    ports:
+      - "8086:8086"
+    depends_on:
+      - ms-menu
+      - ms-pedidos
+      - ms-display-cocina
+      - api-gateway
+
   api-gateway:
     build:
       context: ./api-gateway

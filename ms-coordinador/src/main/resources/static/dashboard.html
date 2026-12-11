@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KDS · Coordinador Bully</title>
+    <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+    <div class="fondo"></div>
+    <main class="contenedor">
+        <header class="cabecera">
+            <div class="marca">
+                <div class="logo">KDS</div>
+                <div>
+                    <p class="eyebrow">Sistemas Distribuidos · Práctica 11 · Fase 1</p>
+                    <h1>Coordinador Bully</h1>
+                    <p class="subtitulo">Escenario KDS completo en una sola máquina · 4 nodos</p>
+                </div>
+            </div>
+            <div class="cabecera-derecha">
+                <a class="enlace-panel" href="/consenso">Fase 2 · Consenso →</a>
+                <a class="enlace-panel" href="/bizantino">Fase 3 · Bizantino →</a>
+                <a class="enlace-panel" href="/comparacion">Fase 4 · Comparación →</a>
+                <div class="estado-global" id="estado-global">
+                    <span class="punto"></span>
+                    <span id="estado-global-texto">Consultando…</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="resumen">
+            <article class="tarjeta tarjeta-coordinador" id="tarjeta-coordinador">
+                <div class="tarjeta-titulo">
+                    <span>Coordinador activo</span>
+                    <span class="insignia" id="insignia-coordinador">—</span>
+                </div>
+                <div class="coordinador-nombre" id="coordinador-nombre">Sin coordinador</div>
+                <div class="coordinador-meta" id="coordinador-meta">Esperando elección…</div>
+                <div class="separador"></div>
+                <div class="metricas">
+                    <div>
+                        <span class="metrica-valor" id="nodos-activos">0/4</span>
+                        <span class="metrica-etiqueta">Nodos activos</span>
+                    </div>
+                    <div>
+                        <span class="metrica-valor" id="elecciones">0</span>
+                        <span class="metrica-etiqueta">Elecciones</span>
+                    </div>
+                    <div>
+                        <span class="metrica-valor" id="duracion">0 ms</span>
+                        <span class="metrica-etiqueta">Última convergencia</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <div class="tarjeta-titulo">
+                    <span>Mensajes de la última elección</span>
+                    <span class="insignia insignia-suave" id="ultima-eleccion">—</span>
+                </div>
+                <div class="mensajes">
+                    <div class="mensaje">
+                        <span class="mensaje-valor" id="msg-election">0</span>
+                        <span class="mensaje-etiqueta">ELECTION</span>
+                    </div>
+                    <div class="mensaje">
+                        <span class="mensaje-valor" id="msg-ok">0</span>
+                        <span class="mensaje-etiqueta">OK</span>
+                    </div>
+                    <div class="mensaje">
+                        <span class="mensaje-valor" id="msg-coordinator">0</span>
+                        <span class="mensaje-etiqueta">COORDINATOR</span>
+                    </div>
+                </div>
+                <p class="nota">La disponibilidad se verifica por TCP real contra cada servicio; los mensajes Bully se simulan en memoria.</p>
+            </article>
+        </section>
+
+        <section class="seccion">
+            <div class="seccion-cabecera">
+                <h2>Nodos del escenario</h2>
+                <div class="acciones">
+                    <button class="boton boton-secundario" id="btn-actualizar">Actualizar</button>
+                    <button class="boton boton-primario" id="btn-eleccion">Forzar elección</button>
+                </div>
+            </div>
+            <div class="nodos" id="nodos"></div>
+        </section>
+
+        <section class="seccion">
+            <div class="seccion-cabecera">
+                <h2>Bitácora de consenso</h2>
+                <span class="auto-refresco"><span class="latido"></span> Actualización automática cada 2 s</span>
+            </div>
+            <div class="consola" id="consola">
+                <pre id="bitacora">Cargando bitácora…</pre>
+            </div>
+        </section>
+
+        <footer class="pie">
+            <span>ms-coordinador · puerto 8086</span>
+            <span id="reloj">—</span>
+        </footer>
+    </main>
+    <script src="/dashboard.js"></script>
+</body>
+</html>

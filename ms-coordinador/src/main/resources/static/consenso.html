@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KDS · Consenso simple (Fase 2)</title>
+    <link rel="stylesheet" href="/dashboard.css">
+    <link rel="stylesheet" href="/consenso.css">
+</head>
+<body>
+    <div class="fondo"></div>
+    <main class="contenedor">
+        <header class="cabecera">
+            <div class="marca">
+                <div class="logo">KDS</div>
+                <div>
+                    <p class="eyebrow">Sistemas Distribuidos · Práctica 11 · Fase 2</p>
+                    <h1>Consenso simple</h1>
+                    <p class="subtitulo">Decisión única: Aprobar Transacción · 4 nodos · coordinador Bully</p>
+                </div>
+            </div>
+            <div class="cabecera-derecha">
+                <a class="enlace-panel" href="/">← Coordinador Bully</a>
+                <a class="enlace-panel" href="/bizantino">Fase 3 · Bizantino →</a>
+                <a class="enlace-panel" href="/comparacion">Fase 4 · Comparación →</a>
+                <div class="estado-global" id="estado-global">
+                    <span class="punto"></span>
+                    <span id="estado-global-texto">Consultando…</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="resumen">
+            <article class="tarjeta tarjeta-decision" id="tarjeta-decision">
+                <div class="tarjeta-titulo">
+                    <span>Decisión a consensuar</span>
+                    <span class="insignia" id="insignia-ronda">Ronda —</span>
+                </div>
+                <div class="decision-nombre">Aprobar Transacción</div>
+                <div class="decision-resultado" id="decision-resultado">PENDIENTE</div>
+                <p class="decision-mensaje" id="decision-mensaje">Inicia una ronda para que los nodos emitan su voto.</p>
+                <div class="separador"></div>
+                <div class="decision-meta" id="decision-meta">Coordinador: — · Estado: —</div>
+                <p class="regla" id="regla">—</p>
+            </article>
+
+            <article class="tarjeta">
+                <div class="tarjeta-titulo">
+                    <span>Conteo recibido por el coordinador</span>
+                    <span class="insignia insignia-suave" id="insignia-estado">—</span>
+                </div>
+                <div class="conteo">
+                    <div class="conteo-item conteo-si">
+                        <span class="conteo-valor" id="votos-si">0</span>
+                        <span class="conteo-etiqueta">Votos SI</span>
+                    </div>
+                    <div class="conteo-item conteo-no">
+                        <span class="conteo-valor" id="votos-no">0</span>
+                        <span class="conteo-etiqueta">Votos NO</span>
+                    </div>
+                    <div class="conteo-item conteo-pendiente">
+                        <span class="conteo-valor" id="votos-pendientes">0</span>
+                        <span class="conteo-etiqueta">Pendientes</span>
+                    </div>
+                </div>
+                <div class="barra-progreso"><span id="barra-progreso"></span></div>
+                <p class="texto-progreso" id="texto-progreso">0 de 0 votos recibidos</p>
+                <div class="acciones-consenso">
+                    <button class="boton boton-primario" id="btn-ronda">Nueva ronda</button>
+                    <button class="boton boton-secundario" id="btn-cerrar">Cerrar votación</button>
+                </div>
+                <p class="nota" id="nota-error"></p>
+            </article>
+        </section>
+
+        <section class="seccion">
+            <div class="seccion-cabecera">
+                <h2>Votos de los nodos</h2>
+                <span class="auto-refresco"><span class="latido"></span> Actualización automática cada 2 s</span>
+            </div>
+            <div class="votos-grid" id="votos"></div>
+        </section>
+
+        <section class="seccion">
+            <div class="seccion-cabecera">
+                <h2>Bitácora del consenso</h2>
+            </div>
+            <div class="consola" id="consola">
+                <pre id="bitacora">Cargando bitácora…</pre>
+            </div>
+        </section>
+
+        <footer class="pie">
+            <span>ms-coordinador · Fase 2 · consenso simple</span>
+            <span id="reloj">—</span>
+        </footer>
+    </main>
+    <script src="/consenso.js"></script>
+</body>
+</html>

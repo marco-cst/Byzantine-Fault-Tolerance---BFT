@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KDS · Nodos bizantinos (Fase 3)</title>
+    <link rel="stylesheet" href="/dashboard.css">
+    <link rel="stylesheet" href="/consenso.css">
+    <link rel="stylesheet" href="/bizantino.css">
+</head>
+<body>
+    <div class="fondo"></div>
+    <main class="contenedor">
+        <header class="cabecera">
+            <div class="marca">
+                <div class="logo">KDS</div>
+                <div>
+                    <p class="eyebrow">Sistemas Distribuidos · Práctica 11 · Fase 3</p>
+                    <h1>Nodos bizantinos</h1>
+                    <p class="subtitulo">Dos nodos envían SI a unos y NO a otros · consenso con N = 4</p>
+                </div>
+            </div>
+            <div class="cabecera-derecha">
+                <a class="enlace-panel" href="/consenso">← Fase 2 · Consenso</a>
+                <a class="enlace-panel" href="/comparacion">Fase 4 · Comparación →</a>
+                <a class="enlace-panel" href="/">Coordinador Bully</a>
+                <div class="estado-global" id="estado-global">
+                    <span class="punto"></span>
+                    <span id="estado-global-texto">Consultando…</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="resumen">
+            <article class="tarjeta tarjeta-decision" id="tarjeta-decision">
+                <div class="tarjeta-titulo">
+                    <span>Decisión a consensuar</span>
+                    <span class="insignia" id="insignia-ronda">Ronda —</span>
+                </div>
+                <div class="decision-nombre">Aprobar Transacción</div>
+                <div class="decision-resultado" id="decision-final">PENDIENTE</div>
+                <p class="decision-mensaje" id="decision-mensaje">Selecciona f y ejecuta una ronda para observar el ataque bizantino.</p>
+                <div class="separador"></div>
+                <div class="decision-meta" id="decision-meta">Coordinador: —</div>
+                <p class="regla" id="regla">—</p>
+            </article>
+
+            <article class="tarjeta">
+                <div class="tarjeta-titulo">
+                    <span>Condición BFT</span>
+                    <span class="insignia insignia-suave" id="insignia-quorum">—</span>
+                </div>
+                <div class="quorum-grid">
+                    <div class="quorum-item">
+                        <span class="quorum-valor" id="metric-n">4</span>
+                        <span class="quorum-etiqueta">N nodos</span>
+                    </div>
+                    <div class="quorum-item">
+                        <span class="quorum-valor" id="metric-f">2</span>
+                        <span class="quorum-etiqueta">f bizantinos</span>
+                    </div>
+                    <div class="quorum-item">
+                        <span class="quorum-valor" id="metric-honestos">2</span>
+                        <span class="quorum-etiqueta">honestos</span>
+                    </div>
+                    <div class="quorum-item">
+                        <span class="quorum-valor" id="metric-minimo">7</span>
+                        <span class="quorum-etiqueta">3f + 1 mínimo</span>
+                    </div>
+                </div>
+                <div class="quorum-estado" id="quorum-estado">—</div>
+                <div class="consenso-estado" id="consenso-estado">—</div>
+                <div class="acciones-consenso">
+                    <button class="boton boton-primario" id="btn-ronda">Ejecutar ronda</button>
+                    <button class="boton boton-secundario" id="btn-cinco">Ejecutar 5 rondas</button>
+                </div>
+                <div class="selector-f" id="selector-f">
+                    <span class="selector-etiqueta">Nodos bizantinos (f):</span>
+                    <button type="button" class="chip-f" data-f="0">0</button>
+                    <button type="button" class="chip-f" data-f="1">1</button>
+                    <button type="button" class="chip-f activo" data-f="2">2</button>
+                </div>
+                <p class="nota" id="nota-error"></p>
+            </article>
+        </section>
+
+        <section class="seccion">
+            <div class="seccion-cabecera">
+                <h2>Roles y planes de voto</h2>
+                <span class="auto-refresco"><span class="latido"></span> Variante <strong id="variante">A</strong> · actualización cada 3 s</span>
+            </div>
+            <div class="nodos" id="nodos"></div>
+        </section>
+
+        <section class="seccion">
+            <div class="seccion-cabecera">
+                <h2>Matriz de votos enviados</h2>
+                <span class="leyenda">Filas: emisor · Columnas: destinatario</span>
+            </div>
+            <div class="matriz-wrapper">
+                <table class="matriz" id="matriz"></table>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <div class="seccion-cabecera">
+                <h2>Votos recibidos y resultado por nodo</h2>
+                <span class="leyenda">Cada receptor cuenta los votos que recibió</span>
+            </div>
+            <div class="observaciones" id="observaciones"></div>
+        </section>
+
+        <section class="seccion">
+            <div class="seccion-cabecera">
+                <h2>Inconsistencias y divergencias</h2>
+                <span class="insignia insignia-suave" id="insignia-inconsistencias">0</span>
+            </div>
+            <div class="inconsistencias" id="inconsistencias"></div>
+            <div class="divergencias" id="divergencias"></div>
+        </section>
+
+        <section class="seccion">
+            <div class="seccion-cabecera">
+                <h2>Historial de rondas</h2>
+                <span class="leyenda" id="historial-resumen">Sin rondas ejecutadas</span>
+            </div>
+            <div class="matriz-wrapper">
+                <table class="historial" id="historial"></table>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <div class="seccion-cabecera">
+                <h2>Bitácora del consenso bizantino</h2>
+            </div>
+            <div class="consola">
+                <pre id="bitacora">Cargando bitácora…</pre>
+            </div>
+        </section>
+
+        <footer class="pie">
+            <span>ms-coordinador · Fase 3 · equivocación bizantina</span>
+            <span id="reloj">—</span>
+        </footer>
+    </main>
+    <script src="/bizantino.js"></script>
+</body>
+</html>

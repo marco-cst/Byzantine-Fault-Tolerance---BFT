@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KDS · Comparación BFT (Fase 4)</title>
+    <link rel="stylesheet" href="/dashboard.css">
+    <link rel="stylesheet" href="/consenso.css">
+    <link rel="stylesheet" href="/comparacion.css">
+</head>
+<body>
+    <div class="fondo"></div>
+    <main class="contenedor">
+        <header class="cabecera">
+            <div class="marca">
+                <div class="logo">KDS</div>
+                <div>
+                    <p class="eyebrow">Sistemas Distribuidos · Práctica 11 · Fase 4</p>
+                    <h1>Comparación BFT</h1>
+                    <p class="subtitulo">0, 1 y 2 nodos bizantinos sobre el mismo escenario · análisis de N ≥ 3f+1</p>
+                </div>
+            </div>
+            <div class="cabecera-derecha">
+                <a class="enlace-panel" href="/bizantino">← Fase 3 · Bizantino</a>
+                <a class="enlace-panel" href="/consenso">Fase 2</a>
+                <a class="enlace-panel" href="/">Coordinador</a>
+                <div class="estado-global" id="estado-global">
+                    <span class="punto"></span>
+                    <span id="estado-global-texto">Consultando…</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="resumen">
+            <article class="tarjeta tarjeta-decision" id="tarjeta-veredicto">
+                <div class="tarjeta-titulo">
+                    <span>Veredicto de la comparación</span>
+                    <span class="insignia" id="insignia-generado">—</span>
+                </div>
+                <div class="decision-nombre" id="veredicto-global">—</div>
+                <p class="decision-mensaje" id="veredicto-mensaje">Calculando los escenarios…</p>
+                <div class="separador"></div>
+                <div class="decision-meta" id="veredicto-meta">Coordinador: —</div>
+                <p class="regla" id="regla">—</p>
+            </article>
+
+            <article class="tarjeta">
+                <div class="tarjeta-titulo">
+                    <span>Condición BFT</span>
+                    <span class="insignia insignia-suave" id="insignia-n">N = 4</span>
+                </div>
+                <div class="bft-lista" id="bft-lista"></div>
+                <div class="acciones-consenso">
+                    <button class="boton boton-primario" id="btn-recalcular">Recalcular</button>
+                    <a class="boton boton-secundario" href="/bizantino">Ir a Fase 3</a>
+                </div>
+                <p class="nota" id="nota-error"></p>
+            </article>
+        </section>
+
+        <section class="seccion">
+            <div class="seccion-cabecera">
+                <h2>Comparación directa</h2>
+                <span class="leyenda">Misma decisión y coordinador; solo cambia f y la variante del ataque</span>
+            </div>
+            <div class="matriz-wrapper">
+                <table class="comparacion" id="tabla-comparacion"></table>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <div class="seccion-cabecera">
+                <h2>Detalle por escenario</h2>
+                <span class="leyenda" id="detalle-resumen">—</span>
+            </div>
+            <div class="escenarios" id="escenarios"></div>
+        </section>
+
+        <section class="seccion">
+            <div class="seccion-cabecera">
+                <h2>Conclusiones</h2>
+                <span class="leyenda">Lectura de los tres escenarios</span>
+            </div>
+            <div class="conclusiones" id="conclusiones"></div>
+            <div class="recomendacion" id="recomendacion"></div>
+        </section>
+
+        <section class="seccion">
+            <div class="seccion-cabecera">
+                <h2>Evidencia técnica</h2>
+                <span class="leyenda">Salida reproducible de GET /bizantino/comparacion</span>
+            </div>
+            <div class="consola">
+                <pre id="evidencia">Consultando GET /bizantino/comparacion…</pre>
+            </div>
+        </section>
+
+        <footer class="pie">
+            <span>ms-coordinador · Fase 4 · comparación 0 / 1 / 2 bizantinos</span>
+            <span id="reloj">—</span>
+        </footer>
+    </main>
+    <script src="/comparacion.js"></script>
+</body>
+</html>

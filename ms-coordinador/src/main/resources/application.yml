@@ -1,0 +1,43 @@
+server:
+  port: ${SERVER_PORT:8086}
+
+spring:
+  application:
+    name: ms-coordinador
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+kds:
+  coordinador:
+    intervalo-monitoreo-ms: ${KDS_COORDINADOR_INTERVALO_MS:3000}
+    timeout-conexion-ms: ${KDS_COORDINADOR_TIMEOUT_MS:1000}
+    maximo-bitacora: ${KDS_COORDINADOR_MAX_BITACORA:250}
+    # Los IDs definen la prioridad Bully: el nodo activo con ID mas alto gana.
+    nodos:
+      - id: 1
+        nombre: ms-menu
+        host: ${KDS_NODO_MENU_HOST:localhost}
+        puerto: ${KDS_NODO_MENU_PUERTO:8081}
+        descripcion: Catalogo, autenticacion y usuarios
+      - id: 2
+        nombre: ms-pedidos
+        host: ${KDS_NODO_PEDIDOS_HOST:localhost}
+        puerto: ${KDS_NODO_PEDIDOS_PUERTO:8085}
+        descripcion: Caja y ciclo de vida de pedidos
+      - id: 3
+        nombre: ms-display-cocina
+        host: ${KDS_NODO_COCINA_HOST:localhost}
+        puerto: ${KDS_NODO_COCINA_PUERTO:8084}
+        descripcion: Display de cocina y ordenes
+      - id: 4
+        nombre: api-gateway
+        host: ${KDS_NODO_GATEWAY_HOST:localhost}
+        puerto: ${KDS_NODO_GATEWAY_PUERTO:8080}
+        descripcion: Punto de entrada REST y WebSocket
